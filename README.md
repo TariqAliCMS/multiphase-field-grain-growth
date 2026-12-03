@@ -24,9 +24,11 @@ phase field + crystal plasticity.
 
 | Test | Result |
 |---|---|
-| von Neumann–Mullins law, n = 3 … 9 | dA/dt matches (π/3)Mσ(n−6) within **0.5–5.6 %** |
+| von Neumann–Mullins law, n = 3 … 9 | dA/dt matches (π/3)Mσ(n−6) within **0.5–5.5 %** |
 | Normal grain growth, 300 grains | ⟨A⟩ grows linearly in time, d⟨A⟩/dt = **0.94 Mσ** (R² = 0.995) |
 | Triple junction, unequal σ | Junction moves to shorten the high-energy boundary |
+
+All numbers above, and the data behind every figure, are in [`results/`](results).
 
 ## Validation: von Neumann–Mullins law
 
@@ -44,15 +46,16 @@ tracked for n = 3 … 9:
 | n | dA/dt (phase field) | dA/dt (theory) | error |
 |---|---|---|---|
 | 3 | −14.76 | −15.28 | 3.4 % |
-| 4 |  −9.62 | −10.19 | 5.6 % |
+| 4 |  −9.62 | −10.19 | 5.5 % |
 | 5 |  −5.06 |  −5.09 | 0.6 % |
 | 6 |  −0.21 |   0    | — |
-| 7 |   4.96 |   5.09 | 2.6 % |
+| 7 |   4.96 |   5.09 | 2.7 % |
 | 8 |  10.24 |  10.19 | 0.5 % |
-| 9 |  14.83 |  15.28 | 2.9 % |
+| 9 |  14.82 |  15.28 | 3.0 % |
 
 The interface is only 3 cells wide (fixed by `flag 2`), which is the likely cause of the few-percent deviation.
-Reproduce with `python scripts/von_neumann.py` (≈ 20 s).
+Reproduce with `python scripts/von_neumann.py` (≈ 20 s). Data:
+[`results/von_neumann/`](results/von_neumann).
 
 ---
 
@@ -175,6 +178,7 @@ and *n_active* is the number of phases updated at that point.
 src/            solver (main.c #includes the other .c files)
 examples/       ready-to-run input files
 scripts/        plotting, animation, kinetics and the von Neumann–Mullins check
+results/        result data behind every figure (CSV + compressed snapshots)
 docs/figures/   figures shown above
 ```
 
