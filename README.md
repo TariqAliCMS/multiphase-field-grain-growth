@@ -9,7 +9,7 @@ curvature-driven grain growth in 2D, validated against the **von Neumann–Mulli
 
 This repository adds bug fixes, a quantitative validation (von Neumann–Mullins law),
 grain-growth kinetics analysis, animation and plotting tools, and ready-to-run examples
-to a multiphase-field solver from the ICAPE 2022 summer school (see [Credits](#credits)).
+to an existing multiphase-field solver (see [Credits](#credits)).
 
 It is the first code in a series that builds up from pure phase field to coupled
 phase field + crystal plasticity.
@@ -79,7 +79,7 @@ python scripts/make_animation.py examples/kinetics -o grain_growth.gif
 
 <p align="center">
   <img src="docs/figures/grain_growth.png" width="760"><br>
-  <em>Snapshots of the 64-grain lecture example (examples/grain_growth).</em>
+  <em>Snapshots of the 64-grain example (examples/grain_growth).</em>
 </p>
 
 ---
@@ -96,7 +96,7 @@ python scripts/plot_microstructure.py examples/grain_growth
 
 | Example | `flag` | What it shows | Run time |
 |---|---|---|---|
-| [`examples/grain_growth`](examples/grain_growth) | 3 | 64-grain Voronoi polycrystal, periodic BCs (the lecture setup) | ~25 s |
+| [`examples/grain_growth`](examples/grain_growth) | 3 | 64-grain Voronoi polycrystal, periodic BCs | ~25 s |
 | [`examples/von_neumann`](examples/von_neumann) | 2 | Central grain in *n* = np − 1 wedges (np 5 → a shrinking 4-sided grain; `scripts/von_neumann.py` sweeps n) | ~3 s |
 | [`examples/triple_junction`](examples/triple_junction) | 1 | Three grains with unequal σ₁₂, σ₁₃, σ₂₃ | ~1 s |
 | [`examples/kinetics`](examples/kinetics) | 3 | 300 grains on 256 × 256, for the growth statistics below | ~15 min |
@@ -181,7 +181,7 @@ results/        result data behind every figure (CSV + compressed snapshots)
 docs/figures/   figures shown above
 ```
 
-## Changes from the lecture code
+## Changes from the original code
 
 The physics and numerics are unchanged. The fixes:
 
@@ -197,7 +197,6 @@ The physics and numerics are unchanged. The fixes:
 
 ## Credits
 
-- **Original code:** Sandeep Sugathan, Kookmin University. ICAPE summer school lecture,
-  28 June 2022.
+- **Original code:** Sandeep Sugathan, Kookmin University.
 - **Packaging, fixes and validation:** Tariq Ali, School of Materials Science and
   Engineering, Kookmin University, Seoul.
