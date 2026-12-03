@@ -1,0 +1,17 @@
+nx 160
+ny 160
+np 5
+dx 1.0
+dy 1.0
+SEED 1
+op_steps 250
+num_steps 6000
+emob 1.0
+tifac 0.8
+sigma 1.0
+sigma12 1.0
+sigma13 1.0
+sigma23 1.0
+delta 3.0
+rad 50
+flag 2

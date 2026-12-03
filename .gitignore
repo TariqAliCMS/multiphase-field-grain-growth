@@ -1,0 +1,17 @@
+# build
+bin/
+*.o
+
+# simulation output (regenerate with the examples / scripts)
+runs/
+prof.*
+run.log
+output_params.dat
+simulation_chara.dat
+examples/*/*.png
+
+# editor / OS
+*.swp
+.*.swp
+__pycache__/
+.DS_Store

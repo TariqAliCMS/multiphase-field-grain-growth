@@ -1,0 +1,200 @@
+# Multiphase-Field Grain Growth (2D)
+
+![language](https://img.shields.io/badge/language-C-blue)
+![dependencies](https://img.shields.io/badge/solver%20dependencies-none-brightgreen)
+![validated](https://img.shields.io/badge/validated-von%20Neumann--Mullins-success)
+
+A compact, serial C implementation of the **multiphase-field (MPF) model** for
+curvature-driven grain growth in 2D, validated against the **von Neumann–Mullins law**.
+
+The solver was written for the
+*ICAPE summer school, lecture 2: "Multi-phase field model for grain growth"* (28 June 2022).
+This repository packages it with bug fixes, plotting tools, examples and a
+quantitative validation. See [Credits](#credits).
+
+It is the first code in a series that builds up from pure phase field to coupled
+phase field + crystal plasticity.
+
+<p align="center">
+  <img src="docs/figures/grain_growth.gif" width="420"><br>
+  <em>Normal grain growth from 300 Voronoi grains, 256 × 256 grid, Δx = 1 µm, σ = 0.2 J/m², periodic boundaries.</em>
+</p>
+
+## Results at a glance
+
+| Test | Result |
+|---|---|
+| von Neumann–Mullins law, n = 3 … 9 | dA/dt matches (π/3)Mσ(n−6) within **0.5–5.6 %** |
+| Normal grain growth, 300 grains | ⟨A⟩ grows linearly in time, d⟨A⟩/dt = **0.94 Mσ** (R² = 0.995) |
+| Triple junction, unequal σ | Junction moves to shorten the high-energy boundary |
+
+## Validation: von Neumann–Mullins law
+
+In 2D an *n*-sided grain with 120° triple junctions changes area at a constant rate
+
+$$
+\frac{dA}{dt} = \frac{\pi}{3}\, M\sigma\,(n - 6).
+$$
+
+A circular grain is placed at the centre of *n* wedge-shaped grains, and its area is
+tracked for n = 3 … 9:
+
+<p align="center"><img src="docs/figures/von_neumann.png" width="760"></p>
+
+| n | dA/dt (phase field) | dA/dt (theory) | error |
+|---|---|---|---|
+| 3 | −14.76 | −15.28 | 3.4 % |
+| 4 |  −9.62 | −10.19 | 5.6 % |
+| 5 |  −5.06 |  −5.09 | 0.6 % |
+| 6 |  −0.21 |   0    | — |
+| 7 |   4.96 |   5.09 | 2.6 % |
+| 8 |  10.24 |  10.19 | 0.5 % |
+| 9 |  14.83 |  15.28 | 2.9 % |
+
+The interface is only 3 cells wide (fixed by `flag 2`), which is the likely cause of the few-percent deviation.
+Reproduce with `python scripts/von_neumann.py` (≈ 20 s).
+
+---
+
+## Normal grain growth kinetics
+
+```bash
+cd examples/kinetics && ../../bin/mpf && cd ../..          # ~15 min
+python scripts/grain_kinetics.py examples/kinetics
+python scripts/make_animation.py examples/kinetics -o grain_growth.gif
+```
+
+<p align="center"><img src="docs/figures/kinetics.png" width="900"></p>
+
+- **(a)** While at least 50 grains remain, the mean grain area grows linearly in
+  time (parabolic growth, ⟨R⟩² ∝ t) at d⟨A⟩/dt = 0.94 Mσ. Measured over 2-ns windows the
+  rate stays at 0.88–1.05 Mσ.
+- **(b)** Below about 50 grains (shaded), each disappearing grain changes ⟨A⟩ visibly,
+  and the rate jumps around between 1.3 and 2.5 Mσ. That is a finite-size effect of the
+  256 × 256 box, not the physics. Larger boxes are needed to follow the growth further.
+- **(c)** The size distributions at different times overlap within the noise of
+  40–120 grains, consistent with self-similar growth.
+
+<p align="center">
+  <img src="docs/figures/grain_growth.png" width="760"><br>
+  <em>Snapshots of the 64-grain lecture example (examples/grain_growth).</em>
+</p>
+
+---
+
+## Quick start
+
+```bash
+make                                    # builds bin/mpf  (gcc, no dependencies)
+pip install -r requirements.txt         # numpy, matplotlib (for plotting only)
+
+cd examples/grain_growth && ../../bin/mpf && cd ../..
+python scripts/plot_microstructure.py examples/grain_growth
+```
+
+| Example | `flag` | What it shows | Run time |
+|---|---|---|---|
+| [`examples/grain_growth`](examples/grain_growth) | 3 | 64-grain Voronoi polycrystal, periodic BCs (the lecture setup) | ~25 s |
+| [`examples/von_neumann`](examples/von_neumann) | 2 | Central grain in *n* = np − 1 wedges (np 5 → a shrinking 4-sided grain; `scripts/von_neumann.py` sweeps n) | ~3 s |
+| [`examples/triple_junction`](examples/triple_junction) | 1 | Three grains with unequal σ₁₂, σ₁₃, σ₂₃ | ~1 s |
+| [`examples/kinetics`](examples/kinetics) | 3 | 300 grains on 256 × 256, for the growth statistics below | ~15 min |
+
+<p align="center">
+  <img src="docs/figures/triple_junction.png" width="480"><br>
+  <em>Triple junction with σ₁₂ = 1.0, σ₁₃ = 1.5, σ₂₃ = 0.7. The junction moves to shorten the high-energy boundary.</em>
+</p>
+
+---
+
+## Model
+
+Each grain *i* = 0 … *N*−1 has its own phase field φᵢ(**r**, t) ∈ [0, 1] with Σᵢ φᵢ = 1.
+The evolution equation, as implemented in [`src/evolve.c`](src/evolve.c), is
+
+$$
+\frac{\partial \phi_i}{\partial t} = -\frac{2}{n}\sum_{j \ne i} M_\phi
+\left( \frac{\delta F}{\delta \phi_i} - \frac{\delta F}{\delta \phi_j} \right),
+\qquad
+\frac{\delta F}{\delta \phi_i} = \sum_{k \ne i}\left( \frac{\varepsilon_{ik}^2}{2}\nabla^2 \phi_k + w_{ik}\,\phi_k \right)
+$$
+
+where *n* is the number of phases present locally. The model parameters follow
+from the physical grain-boundary energy σ, the mobility *M* and the interface width δ:
+
+| Quantity | Expression |
+|---|---|
+| Gradient coefficient | ε<sub>ij</sub> = (4/π) √(δ σ<sub>ij</sub>) |
+| Barrier height | w<sub>ij</sub> = 2 σ<sub>ij</sub> / δ |
+| Phase-field mobility | M<sub>φ</sub> = π² M / (16 δ) |
+| Time step | Δt = `tifac` · Δx² / (4 M σ<sub>max</sub>) |
+
+Numerics: explicit Euler, 5-point Laplacian, and an *active-phase list* per grid
+point. Only phases present in a cell's neighbourhood are updated, so the cost
+scales with the local number of grains, not with *N*.
+
+Framework: I. Steinbach & F. Pezzolla, *Physica D* **134**, 385 (1999).
+
+---
+
+## Input file
+
+The solver reads a control file (`MultiPhaseSolve` by default, or the first
+command-line argument). Its two lines name the input file and an echo file.
+The input file is read **in this fixed order**; the keywords are labels only.
+
+| Key | Meaning |
+|---|---|
+| `nx`, `ny` | Grid size |
+| `np` | Number of grains (phase fields). `flag 1` forces np = 3 |
+| `dx`, `dy` | Grid spacing (physical units, e.g. m) |
+| `SEED` | Random seed for the Voronoi seeds (`flag 3`) |
+| `op_steps` | Write `prof.<step>` every this many steps |
+| `num_steps` | Total number of steps |
+| `emob` | Grain-boundary mobility *M* |
+| `tifac` | Time-step safety factor (≤ 1) |
+| `sigma` | Grain-boundary energy σ (`flag 2, 3`) |
+| `sigma12`, `sigma13`, `sigma23` | Pairwise energies (`flag 1`) |
+| `delta` | Interface width δ **in grid cells** (3–5). Converted internally to δ·Δx |
+| `rad` | Radius of the central grain (`flag 2`) |
+| `flag` | 1 = triple junction, 2 = von Neumann wedges, 3 = Voronoi |
+
+`flag 2` overrides the inputs with dimensionless values (Δx = 1, δ = 3, σ = 1, M<sub>φ</sub> = 1).
+`flag 3` uses periodic boundaries, the others zero-flux.
+
+**Output:** `prof.<step>` has one line per grid point,
+`i  j  n_active  grain  phi_max`, with a blank line after each *i* so that gnuplot
+can read it directly (`scripts/genpng.plt`). *grain* is the index of the largest φ,
+and *n_active* is the number of phases updated at that point.
+`simulation_chara.dat` holds the time step.
+
+---
+
+## Repository layout
+
+```
+src/            solver (main.c #includes the other .c files)
+examples/       ready-to-run input files
+scripts/        plotting, animation, kinetics and the von Neumann–Mullins check
+docs/figures/   figures shown above
+```
+
+## Changes from the lecture code
+
+The physics and numerics are unchanged. The fixes:
+
+- Removed the debug file `" A.dat"` (leading space in the name). It was opened every
+  run, and earlier versions wrote to it every step: a leftover copy is 2.9 GB.
+- Voronoi seeds used `ny` for both coordinates; x now uses `nx` (matters only when nx ≠ ny).
+- The active-pair table `is[]` was indexed as `m + l*index`, which can map two
+  different grain pairs to the same entry. It is now `m + l*np`.
+- Initialised `nmin` and `nmax`, and removed unused variables. Compiles cleanly with `-Wall`.
+- The control file can be passed as a command-line argument.
+- New: `Makefile`, Python plotting and animation, the automated von Neumann–Mullins
+  check, grain-growth kinetics analysis, and the examples.
+
+## Credits
+
+- **Original code:** ICAPE summer school lecture,
+  28 June 2022.
+- **Packaging, fixes and validation:** Tariq Ali, School of Materials Science and
+  Engineering, Kookmin University, Seoul.
