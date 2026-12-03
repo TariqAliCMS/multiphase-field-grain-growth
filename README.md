@@ -7,10 +7,9 @@
 A compact, serial C implementation of the **multiphase-field (MPF) model** for
 curvature-driven grain growth in 2D, validated against the **von Neumann–Mullins law**.
 
-The solver was written for the
-*ICAPE summer school, lecture 2: "Multi-phase field model for grain growth"* (28 June 2022).
-This repository packages it with bug fixes, plotting tools, examples and a
-quantitative validation. See [Credits](#credits).
+This repository adds bug fixes, a quantitative validation (von Neumann–Mullins law),
+grain-growth kinetics analysis, animation and plotting tools, and ready-to-run examples
+to a multiphase-field solver from the ICAPE 2022 summer school (see [Credits](#credits)).
 
 It is the first code in a series that builds up from pure phase field to coupled
 phase field + crystal plasticity.
