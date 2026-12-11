@@ -82,6 +82,22 @@ python scripts/make_animation.py examples/kinetics -o grain_growth.gif
   <em>Snapshots of the 64-grain example (examples/grain_growth).</em>
 </p>
 
+### Larger domain: 512 × 512
+
+The same 64-grain set-up on a 512 × 512 grid (`examples/grain_growth_512`). Each grain
+is 16 times larger in area, so the structure needs about 16 times as many steps to
+coarsen as far: 160 000 steps take the 64 grains down to 8 (1.9 h on one CPU core).
+
+<p align="center">
+  <img src="docs/figures/grain_growth_512.gif" width="420"><br>
+  <em>Grain growth on a 512 × 512 grid, Δx = 1 µm, σ = 0.2 J/m², periodic boundaries.</em>
+</p>
+
+<p align="center">
+  <img src="docs/figures/grain_growth_512.png" width="900"><br>
+  <em>64 → 28 → 18 → 8 grains at t = 0, 40, 80 and 160 ns.</em>
+</p>
+
 ---
 
 ## Quick start
@@ -100,6 +116,7 @@ python scripts/plot_microstructure.py examples/grain_growth
 | [`examples/von_neumann`](examples/von_neumann) | 2 | Central grain in *n* = np − 1 wedges (np 5 → a shrinking 4-sided grain; `scripts/von_neumann.py` sweeps n) | ~3 s |
 | [`examples/triple_junction`](examples/triple_junction) | 1 | Three grains with unequal σ₁₂, σ₁₃, σ₂₃ | ~1 s |
 | [`examples/kinetics`](examples/kinetics) | 3 | 300 grains on 256 × 256, for the growth statistics below | ~15 min |
+| [`examples/grain_growth_512`](examples/grain_growth_512) | 3 | 64 grains on 512 × 512, 160 000 steps | ~2 h |
 
 <p align="center">
   <img src="docs/figures/triple_junction.png" width="480"><br>
