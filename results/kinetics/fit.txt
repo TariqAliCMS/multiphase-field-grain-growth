@@ -1,6 +1,6 @@
-Linear fit of mean grain area vs time while n_grains >= 50
-points used        : 24  (299 -> 50 grains)
-d<A>/dt            : 1.888240e-01 m^2/s
+Linear fit of mean grain area vs time while n_grains >= 100
+points used        : 45  (1197 -> 100 grains)
+d<A>/dt            : 2.177019e-01 m^2/s
 M*sigma            : 2.000000e-01 m^2/s
-d<A>/dt / (M*sigma): 0.9441
-R^2                : 0.99513
+d<A>/dt / (M*sigma): 1.0885
+R^2                : 0.99785

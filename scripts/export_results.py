@@ -3,7 +3,7 @@
     python scripts/export_results.py
 
 Reads   runs/von_neumann/n*/, examples/kinetics/, examples/grain_growth/,
-        examples/triple_junction/   (run the examples first)
+        examples/triple_junction/, examples/grain_growth_512/   (run the examples first)
 Writes  results/von_neumann/{area_history.csv, rates.csv}
         results/kinetics/{grain_stats.csv, grain_sizes.csv, fit.txt}
         results/microstructures/<case>.npz   all snapshots, compressed
@@ -64,7 +64,7 @@ def von_neumann():
               rates)
 
 
-def kinetics(min_grains=50):
+def kinetics(min_grains=100):
     d = os.path.join(ROOT, "examples", "kinetics")
     dt, dx = read_dt(d), param(d, "dx")
     Msig = param(d, "emob") * param(d, "sigma")
@@ -119,5 +119,5 @@ def maps(case):
 if __name__ == "__main__":
     von_neumann()
     kinetics()
-    for case in ("grain_growth", "triple_junction", "kinetics"):
+    for case in ("grain_growth", "grain_growth_512", "triple_junction", "kinetics"):
         maps(case)

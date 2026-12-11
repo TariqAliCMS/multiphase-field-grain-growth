@@ -17,12 +17,12 @@ area_history.csv   Area of the central grain (in cells) against time, for n = 3 
 Dimensionless units: dx = 1, sigma = 1, delta = 3 cells, M_phi = 1.
 
 
-kinetics/  (300 grains, 256 x 256, dx = 1 um)
+kinetics/  (1200 grains, 512 x 512, dx = 1 um)
 ---------
 grain_stats.csv    Per snapshot: time (s), number of grains, mean grain area (m^2)
 grain_sizes.csv    Per snapshot: the area of every grain (m^2); use it for size distributions
-fit.txt            Linear fit of <A>(t) while >= 50 grains remain:
-                   d<A>/dt = 0.944 M sigma, R^2 = 0.995
+fit.txt            Linear fit of <A>(t) while >= 100 grains remain:
+                   d<A>/dt = 1.089 M sigma, R^2 = 0.998
 
 
 microstructures/
@@ -30,8 +30,9 @@ microstructures/
 Every saved snapshot of each example, as compressed NumPy archives:
 
     file                  snapshots   grid
-    kinetics.npz          81          256 x 256
+    kinetics.npz          81          512 x 512
     grain_growth.npz      11          128 x 128
+    grain_growth_512.npz  41          512 x 512
     triple_junction.npz   9           128 x 128
 
     import numpy as np
@@ -41,4 +42,4 @@ Every saved snapshot of each example, as compressed NumPy archives:
     d["phi_max"] / 255          # (n_snap, nx, ny) largest phase-field value (1 = grain interior)
     print(d["input_params"])    # the input file used for the run
 
-Raw prof.* output (about 220 MB for all runs) is not stored. Rerun the examples to regenerate it.
+Raw prof.* output (about 800 MB for all runs) is not stored. Rerun the examples to regenerate it.

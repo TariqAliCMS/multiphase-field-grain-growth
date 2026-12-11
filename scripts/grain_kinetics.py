@@ -30,7 +30,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
     ap.add_argument("-o", "--out", default=None)
-    ap.add_argument("--min-grains", type=int, default=50,
+    ap.add_argument("--min-grains", type=int, default=100,
                     help="fit <A>(t) only while at least this many grains remain; "
                          "below it single disappearing grains dominate (finite size)")
     a = ap.parse_args()
@@ -55,37 +55,38 @@ def main():
     r2 = np.corrcoef(t[sel], Amean[sel])[0, 1] ** 2
 
     um2, ns = 1e12, 1e9
-    fig, ax = plt.subplots(1, 3, figsize=(12, 3.6))
+    plt.rcParams.update({"font.size": 20})
+    fig, ax = plt.subplots(1, 3, figsize=(18, 6.0))
     t_fs = t[~sel][0] * ns if (~sel).any() else None
     for axx in ax[:2]:
         if t_fs is not None:
             axx.axvspan(t_fs, t[-1] * ns, color="0.92", zorder=0)
     if t_fs is not None:
         ax[0].text(t_fs + 0.3, 0.05 * Amean.max() * um2,
-                   f"< {a.min_grains} grains:\nfinite-size regime", fontsize=8, color="0.4")
-    ax[0].plot(t * ns, Amean * um2, "o", ms=3, label="phase field")
+                   f"< {a.min_grains}\ngrains", fontsize=18, color="0.4")
+    ax[0].plot(t * ns, Amean * um2, "o", ms=5, label="phase field")
     tt = t[sel]
-    ax[0].plot(tt * ns, (k * tt + c) * um2, "k-", lw=1,
-               label=f"fit: d<A>/dt = {k / Msig:.2f} Mσ (R² = {r2:.3f})")
+    ax[0].plot(tt * ns, (k * tt + c) * um2, "k-", lw=2.5,
+               label=f"fit: d⟨A⟩/dt = {k / Msig:.2f} Mσ\n(R² = {r2:.3f})")
     ax[0].set_xlabel("time (ns)"); ax[0].set_ylabel("mean grain area (µm²)")
-    ax[0].legend(fontsize=8, loc="upper left")
-    ax[0].set_title("(a) mean grain area", fontsize=10)
+    ax[0].legend(fontsize=17, loc="upper left", frameon=False)
+    ax[0].set_title("(a) mean grain area", fontsize=21)
 
-    ax[1].semilogy(t * ns, ngr, "o", ms=3)
+    ax[1].semilogy(t * ns, ngr, "o", ms=5)
     ax[1].set_xlabel("time (ns)"); ax[1].set_ylabel("number of grains")
-    ax[1].set_title("(b) grain count", fontsize=10)
+    ax[1].set_title("(b) grain count", fontsize=21)
 
     steps = sorted(radii)
-    picks = [s for s in steps if ngr[steps.index(s)] >= 40]
+    picks = [s for s in steps if ngr[steps.index(s)] >= a.min_grains]
     picks = picks[len(picks) // 4 :: max(1, (len(picks) - len(picks) // 4) // 3)][:4]
     bins = np.linspace(0, 2.5, 13)
     for s in picks:
         R = radii[s]
         h, e = np.histogram(R / R.mean(), bins=bins, density=True)
-        ax[2].plot(0.5 * (e[1:] + e[:-1]), h, "o-", ms=3,
+        ax[2].plot(0.5 * (e[1:] + e[:-1]), h, "o-", ms=5, lw=2,
                    label=f"t = {s * dt * ns:.1f} ns ({len(R)} grains)")
-    ax[2].set_xlabel("R / <R>"); ax[2].set_ylabel("probability density")
-    ax[2].legend(fontsize=7); ax[2].set_title("(c) size distribution", fontsize=10)
+    ax[2].set_xlabel("R / ⟨R⟩"); ax[2].set_ylabel("probability density")
+    ax[2].set_ylim(0, 1.95); ax[2].legend(fontsize=14, frameon=False, loc="upper right"); ax[2].set_title("(c) size distribution", fontsize=21)
     fig.tight_layout()
     out = a.out or os.path.join(a.run_dir, "kinetics.png")
     fig.savefig(out, dpi=150)
