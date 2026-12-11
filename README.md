@@ -24,7 +24,7 @@ phase field + crystal plasticity.
 | Test | Result |
 |---|---|
 | von Neumann–Mullins law, n = 3 … 9 | dA/dt matches (π/3)Mσ(n−6) within **0.5–5.5 %** |
-| Normal grain growth, 300 grains | ⟨A⟩ grows linearly in time, d⟨A⟩/dt = **0.94 Mσ** (R² = 0.995) |
+| Normal grain growth, 1200 grains on 512 × 512 | ⟨A⟩ grows linearly in time, d⟨A⟩/dt = **1.09 Mσ** (R² = 0.998) |
 | Triple junction, unequal σ | Junction moves to shorten the high-energy boundary |
 
 All numbers above, and the data behind every figure, are in [`results/`](results).
@@ -61,21 +61,24 @@ Reproduce with `python scripts/von_neumann.py` (≈ 20 s). Data:
 ## Normal grain growth kinetics
 
 ```bash
-cd examples/kinetics && ../../bin/mpf && cd ../..          # ~15 min
+cd examples/kinetics && ../../bin/mpf && cd ../..          # ~4.5 h (1200 grains, 512 × 512)
 python scripts/grain_kinetics.py examples/kinetics
 python scripts/make_animation.py examples/kinetics -o grain_growth.gif
 ```
 
-<p align="center"><img src="docs/figures/kinetics.png" width="900"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TariqAliCMS/multiphase-field-grain-growth/37c935069a5b63e4eee6f479c0408fba30b97ef1/docs/figures/kinetics.png" width="900"></p>
 
-- **(a)** While at least 50 grains remain, the mean grain area grows linearly in
-  time (parabolic growth, ⟨R⟩² ∝ t) at d⟨A⟩/dt = 0.94 Mσ. Measured over 2-ns windows the
-  rate stays at 0.88–1.05 Mσ.
-- **(b)** Below about 50 grains (shaded), each disappearing grain changes ⟨A⟩ visibly,
-  and the rate jumps around between 1.3 and 2.5 Mσ. That is a finite-size effect of the
-  256 × 256 box, not the physics. Larger boxes are needed to follow the growth further.
-- **(c)** The size distributions at different times overlap within the noise of
-  40–120 grains, consistent with self-similar growth.
+- **(a)** 1200 grains on a 512 × 512 grid. While at least 100 grains remain, the mean
+  grain area grows linearly in time (parabolic growth, ⟨R⟩² ∝ t) at d⟨A⟩/dt = 1.09 Mσ
+  (1197 → 100 grains, R² = 0.998). Measured over 2.5-ns windows the rate stays at
+  1.03–1.16 Mσ.
+- **(b)** Below about 100 grains (shaded), each disappearing grain changes ⟨A⟩ visibly,
+  and the rate jumps around between 0.67 and 1.72 Mσ. That is the statistics of too few
+  grains in the box, not the physics. The 1.09 Mσ is about 15 % above the 0.94 Mσ measured
+  earlier with 300 grains on 256 × 256, whose fit ended at 50 grains and so carried more of
+  this noise.
+- **(c)** The size distributions at different times, from 334 down to 100 grains, overlap
+  within the noise, consistent with self-similar growth.
 
 <p align="center">
   <img src="docs/figures/grain_growth.png" width="760"><br>
@@ -111,7 +114,7 @@ python scripts/plot_microstructure.py examples/grain_growth
 | [`examples/grain_growth`](examples/grain_growth) | 3 | 64-grain Voronoi polycrystal, periodic BCs | ~25 s |
 | [`examples/von_neumann`](examples/von_neumann) | 2 | Central grain in *n* = np − 1 wedges (np 5 → a shrinking 4-sided grain; `scripts/von_neumann.py` sweeps n) | ~3 s |
 | [`examples/triple_junction`](examples/triple_junction) | 1 | Three grains with unequal σ₁₂, σ₁₃, σ₂₃ | ~1 s |
-| [`examples/kinetics`](examples/kinetics) | 3 | 300 grains on 256 × 256, for the growth statistics below | ~15 min |
+| [`examples/kinetics`](examples/kinetics) | 3 | 1200 grains on 512 × 512, for the growth statistics below | ~4.5 h |
 | [`examples/grain_growth_512`](examples/grain_growth_512) | 3 | 64 grains on 512 × 512, 160 000 steps | ~2 h |
 
 <p align="center">
