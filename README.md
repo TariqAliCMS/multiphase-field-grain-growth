@@ -15,8 +15,8 @@ It is the first code in a series that builds up from pure phase field to coupled
 phase field + crystal plasticity.
 
 <p align="center">
-  <img src="docs/figures/grain_growth.gif" width="420"><br>
-  <em>Normal grain growth from 300 Voronoi grains, 256 × 256 grid, Δx = 1 µm, σ = 0.2 J/m², periodic boundaries.</em>
+  <img src="docs/figures/grain_growth_512.gif" width="420"><br>
+  <em>Normal grain growth from 64 Voronoi grains, 512 × 512 grid, Δx = 1 µm, σ = 0.2 J/m², periodic boundaries.</em>
 </p>
 
 ## Results at a glance
@@ -87,11 +87,7 @@ python scripts/make_animation.py examples/kinetics -o grain_growth.gif
 The same 64-grain set-up on a 512 × 512 grid (`examples/grain_growth_512`). Each grain
 is 16 times larger in area, so the structure needs about 16 times as many steps to
 coarsen as far: 160 000 steps take the 64 grains down to 8 (1.9 h on one CPU core).
-
-<p align="center">
-  <img src="docs/figures/grain_growth_512.gif" width="420"><br>
-  <em>Grain growth on a 512 × 512 grid, Δx = 1 µm, σ = 0.2 J/m², periodic boundaries.</em>
-</p>
+The animation at the top of this page is this run.
 
 <p align="center">
   <img src="docs/figures/grain_growth_512.png" width="900"><br>
