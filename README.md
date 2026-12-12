@@ -114,7 +114,7 @@ python scripts/plot_microstructure.py examples/grain_growth
 | [`examples/grain_growth_512`](examples/grain_growth_512) | 3 | 64 grains on 512 × 512, 160 000 steps | ~2 h |
 
 <p align="center">
-  <img src="docs/figures/triple_junction.png" width="480"><br>
+  <img src="https://raw.githubusercontent.com/TariqAliCMS/multiphase-field-grain-growth/bd6030062f9931891a6521ab5388c7a1249b59ec/docs/figures/triple_junction.png" width="480"><br>
   <em>Triple junction on a 512 × 512 grid with σ₁₂ = 1.0, σ₁₃ = 1.5, σ₂₃ = 0.7. The junction moves to shorten the high-energy boundary.</em>
 </p>
 
