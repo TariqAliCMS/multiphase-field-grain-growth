@@ -1,6 +1,6 @@
 """Animated GIF of the microstructure evolution.
 
-    python scripts/make_animation.py examples/kinetics -o docs/figures/grain_growth.gif
+    python scripts/make_animation.py examples/kinetics -o docs/figures/grain_growth_512.gif
 
 Uses one global palette for all frames and no dithering, so grain colours
 stay fixed and flat from frame to frame.

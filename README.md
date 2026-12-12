@@ -80,15 +80,11 @@ python scripts/make_animation.py examples/kinetics -o grain_growth.gif
 - **(c)** The size distributions at different times, from 334 down to 100 grains, overlap
   within the noise, consistent with self-similar growth.
 
-<p align="center">
-  <img src="docs/figures/grain_growth.png" width="760"><br>
-  <em>Snapshots of the 64-grain example (examples/grain_growth).</em>
-</p>
-
 ### Larger domain: 512 × 512
 
-The same 64-grain set-up on a 512 × 512 grid (`examples/grain_growth_512`). Each grain
-is 16 times larger in area, so the structure needs about 16 times as many steps to
+64 Voronoi grains on a 512 × 512 grid (`examples/grain_growth_512`). Each grain is 16 times
+larger in area than in the quick 128 × 128 example (`examples/grain_growth`), so the
+structure needs about 16 times as many steps to
 coarsen as far: 160 000 steps take the 64 grains down to 8 (1.9 h on one CPU core).
 The animation at the top of this page is this run.
 
