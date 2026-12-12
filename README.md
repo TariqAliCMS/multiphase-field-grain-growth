@@ -15,7 +15,7 @@ It is the first code in a series that builds up from pure phase field to coupled
 phase field + crystal plasticity.
 
 <p align="center">
-  <img src="docs/figures/grain_growth_512.gif" width="420"><br>
+  <img src="https://raw.githubusercontent.com/TariqAliCMS/multiphase-field-grain-growth/b919e14f266ffaff236f2dfd8214a3895deaa25f/docs/figures/grain_growth_512.gif" width="420"><br>
   <em>Normal grain growth from 64 Voronoi grains, 512 × 512 grid, Δx = 1 µm, σ = 0.2 J/m², periodic boundaries.</em>
 </p>
 
