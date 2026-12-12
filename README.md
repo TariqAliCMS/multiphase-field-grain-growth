@@ -74,19 +74,14 @@ python scripts/make_animation.py examples/kinetics -o grain_growth.gif
   1.03–1.16 Mσ.
 - **(b)** Below about 100 grains (shaded), each disappearing grain changes ⟨A⟩ visibly,
   and the rate jumps around between 0.67 and 1.72 Mσ. That is the statistics of too few
-  grains in the box, not the physics. The 1.09 Mσ is about 15 % above the 0.94 Mσ measured
-  earlier with 300 grains on 256 × 256, whose fit ended at 50 grains and so carried more of
-  this noise.
+  grains in the box, not the physics.
 - **(c)** The size distributions at different times, from 334 down to 100 grains, overlap
   within the noise, consistent with self-similar growth.
 
-### Larger domain: 512 × 512
+### Microstructure evolution
 
-64 Voronoi grains on a 512 × 512 grid (`examples/grain_growth_512`). Each grain is 16 times
-larger in area than in the quick 128 × 128 example (`examples/grain_growth`), so the
-structure needs about 16 times as many steps to coarsen as far: 160 000 steps take the
-64 grains down to 8 (1.9 h on one CPU core).
-The animation at the top of this page is this run.
+64 Voronoi grains on a 512 × 512 grid (`examples/grain_growth_512`): 160 000 steps take the
+64 grains down to 8 (1.9 h on one CPU core). The animation at the top of this page is this run.
 
 <p align="center">
   <img src="docs/figures/grain_growth_512.png" width="900"><br>
