@@ -84,8 +84,8 @@ python scripts/make_animation.py examples/kinetics -o grain_growth.gif
 
 64 Voronoi grains on a 512 × 512 grid (`examples/grain_growth_512`). Each grain is 16 times
 larger in area than in the quick 128 × 128 example (`examples/grain_growth`), so the
-structure needs about 16 times as many steps to
-coarsen as far: 160 000 steps take the 64 grains down to 8 (1.9 h on one CPU core).
+structure needs about 16 times as many steps to coarsen as far: 160 000 steps take the
+64 grains down to 8 (1.9 h on one CPU core).
 The animation at the top of this page is this run.
 
 <p align="center">
