@@ -33,7 +33,7 @@ Every saved snapshot of each example, as compressed NumPy archives:
     kinetics.npz          81          512 x 512
     grain_growth.npz      11          128 x 128
     grain_growth_512.npz  41          512 x 512
-    triple_junction.npz   9           128 x 128
+    triple_junction.npz   9           512 x 512
 
     import numpy as np
     d = np.load("results/microstructures/kinetics.npz")

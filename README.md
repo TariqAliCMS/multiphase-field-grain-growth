@@ -109,13 +109,13 @@ python scripts/plot_microstructure.py examples/grain_growth
 |---|---|---|---|
 | [`examples/grain_growth`](examples/grain_growth) | 3 | 64-grain Voronoi polycrystal, periodic BCs | ~25 s |
 | [`examples/von_neumann`](examples/von_neumann) | 2 | Central grain in *n* = np − 1 wedges (np 5 → a shrinking 4-sided grain; `scripts/von_neumann.py` sweeps n) | ~3 s |
-| [`examples/triple_junction`](examples/triple_junction) | 1 | Three grains with unequal σ₁₂, σ₁₃, σ₂₃ | ~1 s |
+| [`examples/triple_junction`](examples/triple_junction) | 1 | Three grains with unequal σ₁₂, σ₁₃, σ₂₃ on 512 × 512, 64 000 steps | ~2.5 min |
 | [`examples/kinetics`](examples/kinetics) | 3 | 1200 grains on 512 × 512, for the growth statistics below | ~4.5 h |
 | [`examples/grain_growth_512`](examples/grain_growth_512) | 3 | 64 grains on 512 × 512, 160 000 steps | ~2 h |
 
 <p align="center">
   <img src="docs/figures/triple_junction.png" width="480"><br>
-  <em>Triple junction with σ₁₂ = 1.0, σ₁₃ = 1.5, σ₂₃ = 0.7. The junction moves to shorten the high-energy boundary.</em>
+  <em>Triple junction on a 512 × 512 grid with σ₁₂ = 1.0, σ₁₃ = 1.5, σ₂₃ = 0.7. The junction moves to shorten the high-energy boundary.</em>
 </p>
 
 ---
